@@ -4,6 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "ULTRON Orb UI",
   description: "An Iron Man-inspired holographic orb built with Three.js and Next.js",
+  referrer: "strict-origin-when-cross-origin",
 };
 
 export const viewport: Viewport = {
