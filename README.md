@@ -1,16 +1,42 @@
 ﻿# ULTRON Orb UI
 
-An Iron Manâ€“inspired holographic orb built with **Next.js**, **Three.js**, and **MediaPipe** hand tracking â€” control it with your bare hands through your webcam.
+Interactive 3D holographic orb interface built with **Next.js**, **Three.js**, and **MediaPipe** hand tracking.
 
-> ðŸ”® This is the open-source **interface** of [ULTRON](https://sagartamang.com/projects/ultron) â€” my AI that talks in real time and controls Android devices by itself. **[Read the write-up](https://sagartamang.com/projects/ultron)** or **[the X post](https://x.com/sagar_builds/status/2077277583646101921)**
+- **Live Demo:** [https://gtirth26.github.io/ultron-orb-ui/](https://gtirth26.github.io/ultron-orb-ui/)
+- **Source:** [https://github.com/GTirth26/ultron-orb-ui](https://github.com/GTirth26/ultron-orb-ui)
 
-> ðŸ“± **[Watch the demo on Instagram](https://www.instagram.com/p/DayJ17OTwvx/)**
+## Upstream Attribution
 
-![ULTRON orb UI](other/docs/screenshot.png)
+This repository is an adapted, hardened, and deployed fork of the open-source **ULTRON Orb UI** originally created by **Sagar Tamang** ([project write-up](https://sagartamang.com/projects/ultron) · [@sagar_builds](https://x.com/sagar_builds/status/2077277583646101921)).
 
-https://github.com/user-attachments/assets/91578a83-9a27-44e8-84b0-96defcfd7366
+### Modifications in This Repository
+- Restructured layout into `frontend/`, `backend/`, and `other/` for consistency across portfolio repositories.
+- Configured static export for GitHub Pages deployment via GitHub Actions.
+- Disabled production browser source maps (`productionBrowserSourceMaps: false`).
+- Added automated production artifact hardening in the deployment workflow.
+- Updated npm dependencies (`npm audit fix` resolved known vulnerabilities to `0` at last check).
+- Added [SECURITY.md](SECURITY.md) and `.github/dependabot.yml`.
 
-## Getting started
+## Tech Stack
+
+- **Framework:** Next.js 16.2, React 19.2, TypeScript 5
+- **3D & Vision:** Three.js 0.185, `@mediapipe/tasks-vision` 0.10
+- **Hosting & CI/CD:** GitHub Pages via GitHub Actions
+
+## Repository Structure
+
+```text
+ultron-orb-ui/
+├── frontend/               # Next.js + Three.js + MediaPipe application
+├── backend/                # Placeholder / notes for future backend integration
+├── other/docs/             # Screenshot and reference docs
+├── .github/
+│   ├── dependabot.yml      # Weekly npm dependency updates
+│   └── workflows/          # GitHub Pages build, harden & deploy
+└── LICENSE                 # MIT License
+```
+
+## Getting Started
 
 ```bash
 cd frontend
@@ -20,49 +46,35 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Production Build
+
+```bash
+cd frontend
+npm run build
+```
+
 ## Controls
 
-### Mouse / touch
-
+### Mouse / Touch
 | Input | Action |
 | --- | --- |
 | Drag | Spin the orb |
 | Scroll / pinch | Zoom in & out |
 
-### Hand gestures (webcam)
-
-Click **GESTURES OFF** (or press `G`) and allow camera access, then:
-
+### Hand Gestures (Webcam)
+Click **GESTURES OFF** (or press `G`) and allow camera access:
 | Gesture | Action |
 | --- | --- |
-| Pinch (thumb + index) one hand and move it | Spin the orb |
-| Pinch with **both** hands, spread apart / bring together | Zoom in / out |
+| Pinch (thumb + index) one hand and move | Spin the orb |
+| Pinch with both hands, spread / bring together | Zoom in / out |
 
-### Keyboard
+> Camera processing runs locally in the browser via MediaPipe; no video frames are uploaded to a server.
 
-| Key | Action |
-| --- | --- |
-| `G` | Toggle hand gestures |
-| `R` | Reset the view |
-| `+` / `âˆ’` | Zoom in / out |
+## Known Limitations
 
-## How it works
-
-- **`lib/orbScene.ts`** â€” the Three.js scene: layered wireframe shells, a spiral
-  inner core, floating code-text sprites, orbiting debris, dust particles, scan
-  rings, and a bloom + chromatic-aberration post-processing stack.
-- **`lib/handTracker.ts`** â€” MediaPipe HandLandmarker running on the webcam
-  feed. Pinch detection with hysteresis: one pinched hand spins the orb, two
-  pinched hands zoom by spreading apart or together.
-- **`components/JarvisOrb.tsx`** â€” the HUD and glue between the scene, the
-  tracker, and your inputs.
+- Requires a webcam and WebGL-capable browser for gesture controls.
+- Static deployment only (no live voice/Android backend included in this repository).
 
 ## License
 
-MIT
-
-## Project Structure
-- `frontend/` — Next.js + Three.js + MediaPipe application
-- `backend/` — Client-side architecture notes
-- `other/` — Screenshots and documentation assets
-
+Licensed under the [MIT License](LICENSE).
